@@ -60,7 +60,7 @@ func GetDefaultChatModel(resources *chatmodels.Resources) chatmodels.ChatModel {
 		return chatmodels.CHAT_MODEL_GEMINI
 	}
 	if resources.AnthropicAPI != nil {
-		return chatmodels.CHAT_MODEL_OPUS
+		return chatmodels.CHAT_MODEL_HAIKU
 	}
 	if resources.CloudflareApiClient != nil {
 		return chatmodels.CHAT_MODEL_META
