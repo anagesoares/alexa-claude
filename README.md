@@ -2,7 +2,7 @@
 
 Backend *serverless* de uma **Alexa Skill** que usa o **Claude (Anthropic)** como cérebro. Você fala com a sua Alexa normalmente e quem responde é o Claude — bem mais esperto que a Alexa padrão.
 
-> Fork adaptado de [jackmcguire1/alexa-chatgpt](https://github.com/jackmcguire1/alexa-chatgpt). O projeto original suporta vários provedores (OpenAI, Google, Cloudflare, Bedrock); **aqui a configuração é 100% Anthropic Claude**.
+> **Adaptação para Claude e manual de configuração por [Ana G. Soares](https://github.com/anagesoares) — [UNIAGIL](https://uniagil.com).** Baseado no projeto original [jackmcguire1/alexa-chatgpt](https://github.com/jackmcguire1/alexa-chatgpt), que suporta vários provedores (OpenAI, Google, Cloudflare, Bedrock); **aqui a configuração é 100% Anthropic Claude**.
 
 Este README é um **manual passo a passo, do zero**, para você (ou um aluno) subir a sua própria versão. Foi escrito a partir de um setup real em **macOS (Apple Silicon)** — incluindo todas as armadilhas que travam o caminho.
 
@@ -198,6 +198,11 @@ Fale:
 
 Este manual cobre o caminho Claude-only. O projeto original suporta muito mais (múltiplos provedores, geração de imagem, jogos, tradução). A documentação técnica completa em inglês está preservada em **[README.upstream.md](README.upstream.md)** e no repositório original: [jackmcguire1/alexa-chatgpt](https://github.com/jackmcguire1/alexa-chatgpt).
 
+## ✍️ Créditos e autoria
+
+- **Adaptação para Claude (Anthropic) e manual de configuração passo a passo:** [Ana G. Soares](https://github.com/anagesoares) — [UNIAGIL](https://uniagil.com), escola de gestão de projetos ágeis.
+- **Projeto original:** [jackmcguire1/alexa-chatgpt](https://github.com/jackmcguire1/alexa-chatgpt), de [jackmcguire1](https://github.com/jackmcguire1).
+
 ## Licença
 
-MIT — veja [LICENSE.md](LICENSE.md). Créditos ao autor original, [jackmcguire1](https://github.com/jackmcguire1).
+MIT — veja [LICENSE.md](LICENSE.md). Distribuído sob a mesma licença do projeto original.
