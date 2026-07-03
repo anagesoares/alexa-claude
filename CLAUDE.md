@@ -2,6 +2,16 @@
 
 Backend serverless de uma Alexa Skill que usa **Claude (Anthropic)** como cérebro, deixando a Alexa menos burra.
 
+## 👋 Para o Claude que estiver ajudando a configurar isto
+
+Quem abriu este projeto provavelmente **não é programador** — muito possivelmente é aluno(a) da UNIAGIL querendo montar a própria skill. Então:
+
+- **Conduza pela mão, um passo de cada vez.** Explique em linguagem simples, sem jargão.
+- **Rode os comandos você mesmo** (via terminal) sempre que possível, em vez de pedir pra pessoa digitar.
+- **Antecipe as armadilhas** desta lista abaixo — elas já custaram tempo; não deixe a pessoa cair nelas.
+- O caminho feliz está no [`README.md`](README.md); os detalhes e comandos exatos, aqui.
+- **Nunca** peça pra pessoa colar a chave da API em texto/código. Salve no Keychain (ver comandos).
+
 ## Origem
 Fork do [jackmcguire1/alexa-chatgpt](https://github.com/jackmcguire1/alexa-chatgpt). O nome original era enganoso — o projeto suporta vários provedores (OpenAI, Google, Anthropic, Cloudflare, Bedrock). Aqui usamos **só Anthropic Claude**.
 
@@ -82,8 +92,8 @@ Modelo pt-BR salvo em `skill-pt-BR.json` — importado via JSON Editor no Alexa 
 ### 9. Anthropic billing
 A chave funciona, mas requer **crédito carregado** em https://console.anthropic.com/settings/billing — mínimo $5, paga uma vez. Sem crédito: erro `Your credit balance is too low`.
 
-### 10. ⚠️ Rotacionar a chave Anthropic
-A chave inicial foi colada no chat durante setup → **deve ser rotacionada** (delete + create) em https://console.anthropic.com/settings/keys quando possível. Depois, atualizar no Keychain e re-deployar com `sam deploy --parameter-overrides "AnthropicAPIKey=$NOVA"`.
+### 10. ⚠️ Segurança da chave Anthropic
+Nunca cole a chave em texto, chat ou código. Salve no Keychain e passe pro deploy via variável (ver "Comandos úteis"). Se por acidente a chave for exposta em algum lugar, **rotacione** (delete + create) em https://console.anthropic.com/settings/keys, atualize no Keychain e re-deploye com `sam deploy --parameter-overrides "AnthropicAPIKey=$NOVA"`.
 
 ## Comandos úteis
 ```bash
@@ -113,7 +123,7 @@ aws cloudformation wait stack-delete-complete --stack-name alexa-claude --region
 - Ou direto: **"Alexa, pergunta pro claude o que é blockchain"**
 
 ## Limitação fundamental da Alexa
-Skills custom **sempre** exigem palavra de invocação. Não há como fazer "Alexa, [pergunta direta]" cair no Claude sem dizer "claude" antes. Pra isso existe o projeto irmão `hey-claude` (em `~/Projects/hey-claude/`), que captura comandos que a Alexa não entendeu e roteia pro Claude — mas tem outras limitações (Mac 24/7, cookies, etc.).
+Skills custom **sempre** exigem palavra de invocação. Não há como fazer "Alexa, [pergunta direta]" cair no Claude sem dizer a invocação ("me responda") antes — é uma limitação da própria Alexa.
 
 ## Custos
 - **Anthropic**: pay-per-use. Haiku 4.5 ~$1/$5 por milhão tokens. Uso doméstico = centavos/mês.
