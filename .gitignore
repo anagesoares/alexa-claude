@@ -16,6 +16,13 @@
 
 .aws-sam/
 
+# Secrets / credentials — nunca commitar
+.env
+.env.*
+!.env.example
+*.pem
+samconfig.toml
+
 .idea/
 
 images/.DS_Store

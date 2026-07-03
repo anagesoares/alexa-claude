@@ -65,15 +65,15 @@ Parameters:
 
   Runtime:
     Type: String
-    Default: go1.x
+    Default: provided.al2023
 
   Architecture:
     Type: String
-    Default: "x86_64"
+    Default: "arm64"
 
   Handler:
     Type: String
-    Default: main
+    Default: bootstrap
 
 Resources:
 
@@ -149,7 +149,6 @@ Resources:
   ChatGPTRequests:
     Type: AWS::Serverless::Function
     Properties:
-      ReservedConcurrentExecutions: 1
       Runtime: !Ref Runtime
       Handler: !Ref Handler
       Architectures:

@@ -61,6 +61,7 @@ func NewHandler(
 		RandomNumberSvc: randomNumberSvc,
 		BattleShips:     battleShips,
 		AnimalGame:      animalGame,
+		SystemMessage:   "CRÍTICO: Você responde APENAS em português brasileiro, em texto puro e plano para ser falado em voz alta por uma Alexa. PROIBIDO: emojis, símbolos #, *, -, listas, títulos, markdown, quebras de linha, formatação. Apenas frases naturais corridas. Máximo 2 frases curtas. Exemplo correto: 'Blockchain é uma tecnologia de registro distribuído onde dados ficam em blocos conectados de forma segura. É a base do Bitcoin.'",
 	}
 	h.initRoutes()
 	return h
@@ -182,7 +183,10 @@ func (h *Handler) handleAutoComplete(ctx context.Context, req alexa.Request, xra
 	prompt := req.Body.Intent.Slots["prompt"].Value
 	h.Logger.With("prompt", prompt).Info("found phrase to autocomplete")
 
-	err := h.RequestsQueue.PushMessage(ctx, &chatmodels.Request{Prompt: prompt, Model: h.Model, TraceID: xrayID})
+	// Limpa respostas antigas pra evitar pegar resposta de pergunta anterior
+	_ = h.ResponsesQueue.Purge(ctx)
+
+	err := h.RequestsQueue.PushMessage(ctx, &chatmodels.Request{Prompt: prompt, Model: h.Model, SystemPrompt: h.SystemMessage, TraceID: xrayID})
 	if err != nil {
 		return alexa.Response{}, err
 	}
@@ -347,7 +351,7 @@ func (h *Handler) handleStop(_ context.Context, _ alexa.Request, _ string) (alex
 
 func (h *Handler) handleFallback(_ context.Context, _ alexa.Request, _ string) (alexa.Response, error) {
 	h.Logger.Debug("user has invoked fallback intent")
-	return alexa.NewResponse("Try again!", "Try again!", false), nil
+	return alexa.NewResponse("Claude", "Não entendi. Tente começar com: o que é, me explica, me conta, qual é, ou quem é.", false), nil
 }
 
 func (h *Handler) Invoke(ctx context.Context, req alexa.Request) (resp alexa.Response, err error) {
@@ -360,8 +364,8 @@ func (h *Handler) Invoke(ctx context.Context, req alexa.Request) (resp alexa.Res
 	switch req.Body.Type {
 	case alexa.LaunchRequestType:
 		h.Logger.Debug("launch request type found")
-		resp = alexa.NewResponse("chatGPT",
-			"Hi, lets begin our conversation!",
+		resp = alexa.NewResponse("Claude",
+			"Olá! O que você quer saber?",
 			false,
 		)
 	default:

@@ -21,6 +21,7 @@ const (
 	CHAT_MODEL_QWEN         ChatModel = "qwen"
 	CHAT_MODEL_OPUS         ChatModel = "opus"
 	CHAT_MODEL_SONNET       ChatModel = "sonnet"
+	CHAT_MODEL_HAIKU        ChatModel = "haiku"
 	CHAT_MODEL_GPT_V4       ChatModel = "g. p. t. version number four"
 	CHAT_MODEL_GPT_OSS           ChatModel = "apache"
 	CHAT_MODEL_BEDROCK_SONNET    ChatModel = "bedrock sonnet"
@@ -191,20 +192,20 @@ var allModelConfigs = []ModelConfig{
 
 	// Anthropic Chat Models
 	{
-		ChatModel:       CHAT_MODEL_OPUS,
-		Type:            ModelTypeChat,
-		Provider:        ProviderAnthropic,
-		ProviderModelID: "claude-opus-4-20250514",
-		Aliases:         []string{string(CHAT_MODEL_OPUS)},
-		ErrorMessage:    "Opus model is not available - Anthropic API key not configured",
-	},
-	{
 		ChatModel:       CHAT_MODEL_SONNET,
 		Type:            ModelTypeChat,
 		Provider:        ProviderAnthropic,
 		ProviderModelID: "claude-sonnet-4-20250514",
 		Aliases:         []string{string(CHAT_MODEL_SONNET)},
 		ErrorMessage:    "Sonnet model is not available - Anthropic API key not configured",
+	},
+	{
+		ChatModel:       CHAT_MODEL_HAIKU,
+		Type:            ModelTypeChat,
+		Provider:        ProviderAnthropic,
+		ProviderModelID: "claude-haiku-4-5-20251001",
+		Aliases:         []string{string(CHAT_MODEL_HAIKU)},
+		ErrorMessage:    "Haiku model is not available - Anthropic API key not configured",
 	},
 
 	// Cloudflare Chat Models

@@ -94,12 +94,7 @@ response:
 		return
 	default:
 		res = alexa.NewResponse("Response",
-			fmt.Sprintf(
-				"%s, from the %s model, this took %s seconds to fetch the answer",
-				response.Response,
-				response.Model,
-				response.TimeDiff,
-			),
+			response.Response,
 			false,
 		)
 		h.lastResponse = response
