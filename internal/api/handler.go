@@ -364,9 +364,10 @@ func (h *Handler) Invoke(ctx context.Context, req alexa.Request) (resp alexa.Res
 	switch req.Body.Type {
 	case alexa.LaunchRequestType:
 		h.Logger.Debug("launch request type found")
-		resp = alexa.NewResponse("Claude",
+		resp = alexa.NewElicitSlotResponse(
 			"Olá! O que você quer saber?",
-			false,
+			"prompt",
+			"AutoCompleteIntent",
 		)
 	default:
 		resp, err = h.DispatchIntents(ctx, req)
